@@ -6,7 +6,7 @@
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.22);
   --text: #ffffff;
-  --text-dim: #b7c2d8;
+  --text-dim: #c0cad2;
   --text-faint: #7e8aa8;
   --navy: #334677;
   --navy-light: #4a68a8;
@@ -53,31 +53,28 @@ body::before {
   inset: 0;
   z-index: -3;
   background:
-    radial-gradient(60% 50% at 80% 0%, rgba(51, 70, 119, 0.22) 0%, transparent 60%),
-    radial-gradient(50% 45% at 10% 10%, rgba(91, 124, 184, 0.16) 0%, transparent 55%),
-    radial-gradient(55% 55% at 50% 110%, rgba(51, 70, 119, 0.2) 0%, transparent 60%),
-    radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(60% 50% at 80% 0%, rgba(51, 70, 119, 0.15) 0%, transparent 60%),
+    radial-gradient(50% 45% at 10% 10%, rgba(91, 124, 184, 0.1) 0%, transparent 55%),
     var(--bg);
 }
 
-/* subtle grid overlay + scanlines */
+/* subtle grid overlay + scanlines - reduced from 7 layers to 3 for performance */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
   background-image:
-    linear-gradient(rgba(91, 124, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 124, 184, 0.05) 1px, transparent 1px),
     repeating-linear-gradient(
       0deg,
       rgba(255, 255, 255, 0.018) 0px,
       rgba(255, 255, 255, 0.018) 1px,
       transparent 1px,
       transparent 3px
-    );
-  background-size: 72px 72px, 72px 72px, 3px 3px;
-  mask-image: radial-gradient(70% 60% at 50% 0%, black 30%, transparent 100%);
+    ),
+    linear-gradient(90deg, rgba(91, 124, 184, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px, 72px 72px;
+  mask-image: none;
   pointer-events: none;
 }
 
@@ -101,6 +98,39 @@ iframe {
   outline: 2px solid var(--navy-light);
   outline-offset: 3px;
   border-radius: 4px;
+  background: rgba(51, 70, 119, 0.1);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease);
+  clip: rect(0, 0, 0, 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  clip: rect(0, auto, auto, 0);
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .container {

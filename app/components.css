@@ -82,6 +82,13 @@
   color: var(--text);
 }
 
+.nav__links a:focus-visible {
+  outline: 2px solid var(--navy-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+  background: rgba(51, 70, 119, 0.1);
+}
+
 .nav__links a:hover::after {
   width: 100%;
 }
